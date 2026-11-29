@@ -1,13 +1,14 @@
 /** Paints any scene into any canvas, handling framing and per-size caches. */
 import type { CultureId } from "@/data/cultures";
+import { loadCanvasFonts } from "@/lib/fontLoading";
 import { SCENES } from "./registry";
 import type { CultureFonts, Frame } from "./types";
 
 export function loadCultureFonts(fonts: CultureFonts) {
-  return Promise.all([
-    document.fonts.load(`400 100px ${fonts.display}`),
-    document.fonts.load(`800 100px ${fonts.body}`),
-    document.fonts.load(`400 100px ${fonts.groovy}`),
+  return loadCanvasFonts([
+    [400, fonts.display],
+    [800, fonts.body],
+    [400, fonts.groovy],
   ]);
 }
 

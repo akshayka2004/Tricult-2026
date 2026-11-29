@@ -8,6 +8,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { CAMERA_FOV, CULTURE_AT, CULTURE_TIMING } from "@/animations/animationConfig";
 import type { IntroState } from "@/animations/introState";
 import { detectQuality } from "@/lib/device";
+import { loadCanvasFonts } from "@/lib/fontLoading";
 import { CANVAS_FONTS } from "@/lib/fonts";
 import { createBag, type Quality } from "@/three/bag/createBag";
 import { applyCamera } from "@/three/camera";
@@ -58,9 +59,9 @@ function Scene({ state, quality, onReady, onError }: Props & { quality: Quality 
 
     async function load() {
       // The wordmark is painted into the fabric, so its font must be ready first.
-      await Promise.all([
-        document.fonts.load(`400 100px ${CANVAS_FONTS.display}`),
-        document.fonts.load(`800 100px ${CANVAS_FONTS.body}`),
+      await loadCanvasFonts([
+        [400, CANVAS_FONTS.display],
+        [800, CANVAS_FONTS.body],
       ]);
       if (cancelled) return;
       built = buildWorld(env.texture, quality);
